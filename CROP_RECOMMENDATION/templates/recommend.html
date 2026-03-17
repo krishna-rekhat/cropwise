@@ -1,0 +1,421 @@
+{% extends "base.html" %}
+
+{% block title %}Processing - CropWise{% endblock %}
+
+{% block content %}
+<style>
+    .processing-container {
+        max-width: 700px;
+        margin: 2rem auto;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        text-align: center;
+        animation: scaleIn 0.5s ease-out;
+    }
+
+    @keyframes scaleIn {
+        from {
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    .processing-icon {
+        font-size: 4rem;
+        margin-bottom: 2rem;
+        animation: pulse 2s infinite;
+    }
+
+    .processing-title {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 1rem;
+    }
+
+    .processing-subtitle {
+        color: #666;
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 10px;
+        background: #f0f0f0;
+        border-radius: 5px;
+        margin: 2rem 0;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        width: 0%;
+        border-radius: 5px;
+        animation: progress 3s ease-in-out forwards;
+    }
+
+    @keyframes progress {
+        0% { width: 0%; }
+        20% { width: 20%; }
+        40% { width: 40%; }
+        60% { width: 60%; }
+        80% { width: 80%; }
+        100% { width: 100%; }
+    }
+
+    .status-list {
+        text-align: left;
+        margin: 2rem 0;
+        padding: 0 1rem;
+    }
+
+    .status-item {
+        padding: 1rem;
+        margin: 0.5rem 0;
+        background: #f8f9fa;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: slideIn 0.5s ease-out forwards;
+    }
+
+    .status-item:nth-child(1) { animation-delay: 0.2s; }
+    .status-item:nth-child(2) { animation-delay: 0.4s; }
+    .status-item:nth-child(3) { animation-delay: 0.6s; }
+    .status-item:nth-child(4) { animation-delay: 0.8s; }
+    .status-item:nth-child(5) { animation-delay: 1.0s; }
+
+    @keyframes slideIn {
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+
+    .status-icon {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+    }
+
+    .status-icon.pending {
+        background: #ffd700;
+        color: #856404;
+    }
+
+    .status-icon.completed {
+        background: var(--primary);
+        color: white;
+    }
+
+    .status-text {
+        flex: 1;
+        font-weight: 500;
+    }
+
+    .status-time {
+        color: #999;
+        font-size: 0.9rem;
+    }
+
+    .input-summary {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin: 2rem 0;
+        display: none;
+    }
+
+    .input-summary.show {
+        display: block;
+        animation: fadeIn 0.5s;
+    }
+
+    .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    .summary-item {
+        text-align: center;
+        padding: 0.5rem;
+        background: white;
+        border-radius: 5px;
+    }
+
+    .summary-item strong {
+        display: block;
+        color: #666;
+        font-size: 0.9rem;
+    }
+
+    .summary-item span {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--primary);
+    }
+
+    .btn-group {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 2rem;
+    }
+
+    .btn-cancel {
+        background: white;
+        color: var(--danger);
+        border: 2px solid var(--danger);
+        padding: 0.8rem 2rem;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+    }
+
+    .btn-cancel:hover {
+        background: var(--danger);
+        color: white;
+    }
+
+    .btn-continue {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 0.8rem 2rem;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        opacity: 0.5;
+        pointer-events: none;
+    }
+
+    .btn-continue.active {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    .btn-continue.active:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hover);
+    }
+</style>
+
+<div class="processing-container">
+    <div class="processing-icon">⚙️</div>
+    <h1 class="processing-title">Processing Your Request</h1>
+    <p class="processing-subtitle">Our ML model is analyzing your soil parameters...</p>
+
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <div class="status-list" id="statusList">
+        <div class="status-item" id="status1">
+            <div class="status-icon pending" id="icon1">⏳</div>
+            <span class="status-text">Validating input parameters...</span>
+            <span class="status-time" id="time1">0s</span>
+        </div>
+        <div class="status-item" id="status2">
+            <div class="status-icon pending" id="icon2">⏳</div>
+            <span class="status-text">Loading ML model...</span>
+            <span class="status-time" id="time2">0s</span>
+        </div>
+        <div class="status-item" id="status3">
+            <div class="status-icon pending" id="icon3">⏳</div>
+            <span class="status-text">Running predictions...</span>
+            <span class="status-time" id="time3">0s</span>
+        </div>
+        <div class="status-item" id="status4">
+            <div class="status-icon pending" id="icon4">⏳</div>
+            <span class="status-text">Calculating confidence scores...</span>
+            <span class="status-time" id="time4">0s</span>
+        </div>
+        <div class="status-item" id="status5">
+            <div class="status-icon pending" id="icon5">⏳</div>
+            <span class="status-text">Fetching market prices...</span>
+            <span class="status-time" id="time5">0s</span>
+        </div>
+    </div>
+
+    <div class="input-summary" id="inputSummary">
+        <h3 style="margin-bottom: 1rem;">📊 Your Input Summary</h3>
+        <div class="summary-grid" id="summaryGrid"></div>
+    </div>
+
+    <div class="btn-group">
+        <button class="btn-cancel" onclick="cancelProcessing()" id="cancelBtn">
+            Cancel
+        </button>
+        <button class="btn-continue" onclick="continueToResults()" id="continueBtn" disabled>
+            Continue to Results →
+        </button>
+    </div>
+</div>
+
+<script>
+    // Get form data from session storage
+    const formData = {
+        nitrogen: sessionStorage.getItem('nitrogen') || '{{ request.form.nitrogen }}',
+        phosphorus: sessionStorage.getItem('phosphorus') || '{{ request.form.phosphorus }}',
+        potassium: sessionStorage.getItem('potassium') || '{{ request.form.potassium }}',
+        temperature: sessionStorage.getItem('temperature') || '{{ request.form.temperature }}',
+        humidity: sessionStorage.getItem('humidity') || '{{ request.form.humidity }}',
+        ph: sessionStorage.getItem('ph') || '{{ request.form.ph }}',
+        rainfall: sessionStorage.getItem('rainfall') || '{{ request.form.rainfall }}'
+    };
+
+    // Display input summary
+    function displayInputSummary() {
+        const summaryGrid = document.getElementById('summaryGrid');
+        const inputSummary = document.getElementById('inputSummary');
+        
+        if (formData.nitrogen) {
+            summaryGrid.innerHTML = `
+                <div class="summary-item">
+                    <strong>N</strong>
+                    <span>${formData.nitrogen}</span>
+                </div>
+                <div class="summary-item">
+                    <strong>P</strong>
+                    <span>${formData.phosphorus}</span>
+                </div>
+                <div class="summary-item">
+                    <strong>K</strong>
+                    <span>${formData.potassium}</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Temp</strong>
+                    <span>${formData.temperature}°C</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Humidity</strong>
+                    <span>${formData.humidity}%</span>
+                </div>
+                <div class="summary-item">
+                    <strong>pH</strong>
+                    <span>${formData.ph}</span>
+                </div>
+                <div class="summary-item">
+                    <strong>Rainfall</strong>
+                    <span>${formData.rainfall}mm</span>
+                </div>
+            `;
+            inputSummary.classList.add('show');
+        }
+    }
+
+    let startTime = Date.now();
+    let processingComplete = false;
+
+    function updateStatus(step, status) {
+        const icon = document.getElementById(`icon${step}`);
+        const timeElement = document.getElementById(`time${step}`);
+        
+        if (status === 'complete') {
+            icon.innerHTML = '✓';
+            icon.className = 'status-icon completed';
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            timeElement.textContent = `${elapsed}s`;
+        }
+    }
+
+    function startProcessing() {
+        setTimeout(() => {
+            updateStatus(1, 'complete');
+            
+            setTimeout(() => {
+                updateStatus(2, 'complete');
+                
+                setTimeout(() => {
+                    updateStatus(3, 'complete');
+                    
+                    setTimeout(() => {
+                        updateStatus(4, 'complete');
+                        
+                        setTimeout(() => {
+                            updateStatus(5, 'complete');
+                            processingComplete = true;
+                            
+                            document.getElementById('continueBtn').classList.add('active');
+                            document.getElementById('continueBtn').disabled = false;
+                            document.getElementById('cancelBtn').disabled = true;
+                            
+                            // Auto-redirect after 1 second
+                            setTimeout(() => {
+                                if (processingComplete) {
+                                    continueToResults();
+                                }
+                            }, 1000);
+                            
+                        }, 2000);
+                    }, 1500);
+                }, 1500);
+            }, 1000);
+        }, 500);
+    }
+
+    function cancelProcessing() {
+        if (confirm('Are you sure you want to cancel? Your data will be lost.')) {
+            window.location.href = '/';
+        }
+    }
+
+    function continueToResults() {
+        if (processingComplete) {
+            // Store data in session for results page
+            Object.keys(formData).forEach(key => {
+                sessionStorage.setItem(key, formData[key]);
+            });
+            
+            // Submit form to results
+            const form = document.createElement('form');
+            form.method = 'POST';
+            form.action = '/recommend';
+            
+            for (const [key, value] of Object.entries(formData)) {
+                const input = document.createElement('input');
+                input.type = 'hidden';
+                input.name = key;
+                input.value = value;
+                form.appendChild(input);
+            }
+            
+            document.body.appendChild(form);
+            form.submit();
+        }
+    }
+
+    // Initialize
+    window.onload = function() {
+        displayInputSummary();
+        startProcessing();
+        
+        // Fallback timeout
+        setTimeout(() => {
+            if (!processingComplete) {
+                alert('Processing is taking longer than expected. Please try again.');
+                window.location.href = '/';
+            }
+        }, 10000);
+    };
+</script>
+{% endblock %}

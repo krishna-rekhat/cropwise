@@ -1,0 +1,449 @@
+{% extends "base.html" %}
+
+{% block title %}About - CropWise{% endblock %}
+
+{% block content %}
+<style>
+    .about-hero {
+        text-align: center;
+        padding: 3rem 2rem;
+        color: white;
+        margin-bottom: 2rem;
+    }
+
+    .about-hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .about-hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto;
+        opacity: 0.95;
+    }
+
+    .about-card {
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin-bottom: 2rem;
+        box-shadow: var(--shadow);
+        animation: fadeInUp 0.8s ease-out;
+    }
+
+    .section-title {
+        font-size: 2rem;
+        color: var(--dark);
+        margin-bottom: 1.5rem;
+        border-left: 5px solid var(--primary);
+        padding-left: 1rem;
+    }
+
+    .objectives-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .objective-item {
+        background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        padding: 1.5rem;
+        border-radius: 10px;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s;
+    }
+
+    .objective-item:hover {
+        transform: translateX(10px);
+        box-shadow: var(--shadow);
+    }
+
+    .objective-number {
+        background: var(--primary);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .modules-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .module-card {
+        background: white;
+        padding: 2rem 1.5rem;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+        border: 1px solid #eee;
+    }
+
+    .module-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+        border-color: var(--primary);
+    }
+
+    .module-icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .module-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+    }
+
+    .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        justify-content: center;
+        margin: 2rem 0;
+    }
+
+    .tech-item {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 0.8rem 2rem;
+        border-radius: 30px;
+        font-weight: 600;
+        box-shadow: var(--shadow);
+    }
+
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+
+    .team-card {
+        background: white;
+        padding: 2rem 1rem;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        transition: all 0.3s;
+    }
+
+    .team-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow);
+    }
+
+    .team-avatar {
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    .team-name {
+        font-size: 1.2rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.3rem;
+    }
+
+    .team-id {
+        color: #666;
+        font-family: monospace;
+        font-size: 0.9rem;
+    }
+
+    .mentor-section {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        padding: 3rem;
+        border-radius: 15px;
+        text-align: center;
+        margin: 2rem 0;
+    }
+
+    .mentor-name {
+        font-size: 2rem;
+        font-weight: bold;
+        margin: 1rem 0;
+    }
+
+    .future-list {
+        list-style: none;
+        padding: 0;
+    }
+
+    .future-list li {
+        background: #f8f9fa;
+        padding: 1.2rem;
+        margin-bottom: 1rem;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        transition: all 0.3s;
+    }
+
+    .future-list li:hover {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        transform: translateX(10px);
+    }
+
+    .future-list li:hover p {
+        color: white;
+    }
+
+    .future-icon {
+        font-size: 1.5rem;
+        min-width: 40px;
+        text-align: center;
+    }
+
+    .signature-section {
+        display: flex;
+        justify-content: space-around;
+        flex-wrap: wrap;
+        gap: 2rem;
+        margin-top: 2rem;
+        padding: 2rem;
+        background: #f8f9fa;
+        border-radius: 10px;
+    }
+
+    .signature-item {
+        text-align: center;
+    }
+
+    .signature-line {
+        width: 150px;
+        height: 2px;
+        background: var(--primary);
+        margin: 0.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+        .about-hero h1 {
+            font-size: 2.2rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+        }
+    }
+</style>
+
+<div class="about-hero">
+    <h1>About CropWise</h1>
+    <p>Revolutionizing Indian Agriculture with AI and Machine Learning</p>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">📋 Project Overview</h2>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: #444; margin-bottom: 1.5rem;">
+        Agriculture plays a crucial role in the Indian economy, contributing about 18% to the GDP and employing over 50% of the workforce. However, farmers often face challenges in selecting the right crops for their soil conditions, leading to reduced productivity and financial losses.
+    </p>
+    <p style="font-size: 1.1rem; line-height: 1.8; color: #444;">
+        <strong>CropWise</strong> is an intelligent web-based crop recommendation system that leverages Machine Learning algorithms to analyze soil parameters (N, P, K, pH), weather conditions (temperature, humidity, rainfall), and market prices to suggest the most suitable crops for cultivation. Our system achieves over 85% accuracy in predictions, helping farmers make data-driven decisions for sustainable agriculture.
+    </p>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">🎯 Project Objectives</h2>
+    <div class="objectives-grid">
+        <div class="objective-item">
+            <div class="objective-number">1</div>
+            <h3>ML-Based Recommendations</h3>
+            <p>Develop a web-based system using Random Forest and Gradient Boosting algorithms for accurate crop suggestions</p>
+        </div>
+        <div class="objective-item">
+            <div class="objective-number">2</div>
+            <h3>Soil Analysis</h3>
+            <p>Analyze Nitrogen, Phosphorus, Potassium, pH, temperature, humidity, and rainfall for comprehensive evaluation</p>
+        </div>
+        <div class="objective-item">
+            <div class="objective-number">3</div>
+            <h3>User-Friendly Interface</h3>
+            <p>Create an intuitive dashboard for farmers to easily input data and get instant recommendations</p>
+        </div>
+        <div class="objective-item">
+            <div class="objective-number">4</div>
+            <h3>Market Integration</h3>
+            <p>Integrate real-time crop price data to help farmers maximize their profits</p>
+        </div>
+        <div class="objective-item">
+            <div class="objective-number">5</div>
+            <h3>Sustainable Farming</h3>
+            <p>Promote sustainable agriculture by recommending crops suitable for specific soil conditions</p>
+        </div>
+    </div>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">⚙️ System Modules</h2>
+    <div class="modules-grid">
+        <div class="module-card">
+            <div class="module-icon">📝</div>
+            <div class="module-title">Module 1: User Interface</div>
+            <p>Interactive dashboard for data input with real-time validation</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">🗄️</div>
+            <div class="module-title">Module 2: Data Collection</div>
+            <p>Collects soil parameters and environmental conditions</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">⚡</div>
+            <div class="module-title">Module 3: Data Processing</div>
+            <p>Validates and preprocesses input data for ML model</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">🧠</div>
+            <div class="module-title">Module 4: ML Model</div>
+            <p>Random Forest & Gradient Boosting for predictions</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">🔄</div>
+            <div class="module-title">Module 5: Backend API</div>
+            <p>Flask server handling requests and responses</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">📊</div>
+            <div class="module-title">Module 6: Result Display</div>
+            <p>Shows recommendations with confidence scores</p>
+        </div>
+        <div class="module-card">
+            <div class="module-icon">💰</div>
+            <div class="module-title">Module 7: Price Analysis</div>
+            <p>Market price integration and trend visualization</p>
+        </div>
+    </div>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">🛠️ Technology Stack</h2>
+    <div class="tech-stack">
+        <span class="tech-item">Python 3.10</span>
+        <span class="tech-item">Flask</span>
+        <span class="tech-item">scikit-learn</span>
+        <span class="tech-item">Pandas</span>
+        <span class="tech-item">NumPy</span>
+        <span class="tech-item">Joblib</span>
+        <span class="tech-item">HTML5/CSS3</span>
+        <span class="tech-item">JavaScript</span>
+        <span class="tech-item">Font Awesome</span>
+    </div>
+</div>
+
+<div class="mentor-section">
+    <i class="fas fa-chalkboard-teacher" style="font-size: 3rem;"></i>
+    <h2>Project Mentor</h2>
+    <div class="mentor-name">Dr. E. Rama Krishna</div>
+    <p>Guide & Mentor | Computer Science and Engineering</p>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">👥 Team Members</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-avatar">KR</div>
+            <div class="team-name">Thota Krishna Rekha</div>
+            <div class="team-id">23281A05E1</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">VM</div>
+            <div class="team-name">Varukolu Mahitha</div>
+            <div class="team-id">23281A05H8</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">AS</div>
+            <div class="team-name">Allepu Suresh</div>
+            <div class="team-id">23281A05E9</div>
+        </div>
+        <div class="team-card">
+            <div class="team-avatar">KR</div>
+            <div class="team-name">Korukanti Rishik</div>
+            <div class="team-id">23281A05D5</div>
+        </div>
+    </div>
+</div>
+
+<div class="about-card">
+    <h2 class="section-title">🔮 Future Enhancements</h2>
+    <ul class="future-list">
+        <li>
+            <span class="future-icon">🌤️</span>
+            <div>
+                <strong>Real-time Weather Integration</strong>
+                <p>Connect with weather APIs for current and forecasted conditions</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">🤖</span>
+            <div>
+                <strong>Deep Learning Models</strong>
+                <p>Implement neural networks for higher accuracy</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">📱</span>
+            <div>
+                <strong>Mobile Application</strong>
+                <p>Develop Android/iOS apps for wider accessibility</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">🗺️</span>
+            <div>
+                <strong>GIS Integration</strong>
+                <p>Add soil maps and location-based recommendations</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">📈</span>
+            <div>
+                <strong>Price Prediction</strong>
+                <p>Predict future crop prices using time series analysis</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">🌱</span>
+            <div>
+                <strong>Crop Rotation Planning</strong>
+                <p>Suggest optimal crop rotation sequences</p>
+            </div>
+        </li>
+        <li>
+            <span class="future-icon">🗣️</span>
+            <div>
+                <strong>Multi-language Support</strong>
+                <p>Support regional languages for farmers</p>
+            </div>
+        </li>
+    </ul>
+</div>
+
+
+{% endblock %}

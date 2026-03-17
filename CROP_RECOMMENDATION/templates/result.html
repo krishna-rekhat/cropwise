@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation Results</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 2.5em;
+        }
+
+        .input-summary {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .input-summary p {
+            margin: 0;
+            color: #666;
+            background: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            font-size: 0.95em;
+        }
+
+        .error-container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .error-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .error-title {
+            color: #c33;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .error-message {
+            color: #666;
+            margin-bottom: 30px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            font-family: monospace;
+        }
+
+        .top-recommendation {
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .top-recommendation h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .crop-name {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .suitability-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            font-size: 1.2em;
+            margin: 15px 0;
+        }
+
+        .confidence-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 5px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #ffd700;
+            border-radius: 5px;
+            transition: width 1s ease-in-out;
+        }
+
+        .recommendations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .crop-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            animation: cardFade 0.5s ease-out;
+        }
+
+        @keyframes cardFade {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .crop-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .crop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .crop-header h3 {
+            color: #333;
+            font-size: 1.5em;
+        }
+
+        .suitability-score {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .confidence-indicator {
+            margin: 10px 0;
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .confidence-indicator small {
+            color: #999;
+        }
+
+        .matches {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .match-tag {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            border: 1px solid #c8e6c9;
+        }
+
+        .requirements {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .requirements h4 {
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 1em;
+        }
+
+        .req-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .req-item {
+            font-size: 0.9em;
+            color: #666;
+            padding: 5px;
+            background: white;
+            border-radius: 5px;
+        }
+
+        .req-item strong {
+            color: #333;
+            display: inline-block;
+            min-width: 30px;
+        }
+
+        .price-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .price-section:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .price-loading {
+            text-align: center;
+            padding: 10px;
+            color: #666;
+        }
+
+        .price-error {
+            color: #c33;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .price-details {
+            display: none;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .no-results h2 {
+            color: #c33;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .crop-name {
+                font-size: 2.5em;
+            }
+
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .input-summary p {
+                width: 100%;
+                margin: 5px 0;
+            }
+
+            .req-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Crop Recommendation Results</h1>
+            {% if input_data %}
+            <div class="input-summary">
+                <p>🌱 N: {{ input_data.nitrogen }} kg/ha</p>
+                <p>🌿 P: {{ input_data.phosphorus }} kg/ha</p>
+                <p>🍂 K: {{ input_data.potassium }} kg/ha</p>
+                <p>🌡️ Temp: {{ input_data.temperature }}°C</p>
+                <p>💧 Humidity: {{ input_data.humidity }}%</p>
+                <p>🧪 pH: {{ input_data.ph }}</p>
+                <p>☔ Rainfall: {{ input_data.rainfall }}mm</p>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if error %}
+        <div class="error-container">
+            <div class="error-icon">❌</div>
+            <h2 class="error-title">Error</h2>
+            <div class="error-message">{{ error }}</div>
+            <a href="/" class="btn btn-primary">Try Again</a>
+        </div>
+        {% elif top_recommendation %}
+        <div class="top-recommendation" id="topRecommendation">
+            <h2>🎯 Best Crop for Your Soil</h2>
+            <div class="crop-name">{{ top_recommendation.name }}</div>
+            <div class="suitability-badge">
+                ML Confidence: {{ top_recommendation.confidence }}%
+            </div>
+            <div class="confidence-bar">
+                <div class="confidence-fill" style="width: {{ top_recommendation.confidence }}%"></div>
+            </div>
+            <p>{{ top_recommendation.description }}</p>
+            {% if top_recommendation.matches %}
+            <div style="margin-top: 15px;">
+                <strong>Matching conditions:</strong>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+                    {% for match in top_recommendation.matches %}
+                    <span style="background: rgba(255,255,255,0.2); padding: 4px 12px; border-radius: 15px;">{{ match }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="recommendations-grid">
+            {% for crop in recommendations %}
+            <div class="crop-card" id="crop-{{ loop.index }}">
+                <div class="crop-header">
+                    <h3>{{ crop.name }}</h3>
+                    <span class="suitability-score">{{ crop.confidence }}%</span>
+                </div>
+                
+                <div class="confidence-indicator">
+                    <small>ML Confidence: {{ crop.confidence }}%</small>
+                </div>
+                
+                {% if crop.matches %}
+                <div class="matches">
+                    {% for match in crop.matches %}
+                    <span class="match-tag">{{ match }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                
+                {% if crop.requirements %}
+                <div class="requirements">
+                    <h4>📊 Optimal Requirements:</h4>
+                    <div class="req-grid">
+                        <div class="req-item"><strong>N:</strong> {{ crop.requirements.N }} kg/ha</div>
+                        <div class="req-item"><strong>P:</strong> {{ crop.requirements.P }} kg/ha</div>
+                        <div class="req-item"><strong>K:</strong> {{ crop.requirements.K }} kg/ha</div>
+                        <div class="req-item"><strong>Temp:</strong> {{ crop.requirements.Temp }}</div>
+                        <div class="req-item"><strong>Humidity:</strong> {{ crop.requirements.Humidity }}</div>
+                        <div class="req-item"><strong>pH:</strong> {{ crop.requirements.pH }}</div>
+                        <div class="req-item"><strong>Rainfall:</strong> {{ crop.requirements.Rainfall }}</div>
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Price Section -->
+                <div class="price-section" onclick="loadPrice('{{ crop.name }}', this)" 
+                     data-current-price="{% if crop.price and crop.price.current != 'N/A' %}{{ crop.price.current }}{% else %}N/A{% endif %}">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>
+                            💰 Market Price: 
+                            {% if crop.price and crop.price.current != 'N/A' %}
+                                ₹{{ crop.price.current }}/quintal
+                            {% else %}
+                                Click to view price
+                            {% endif %}
+                        </span>
+                        <span>▼</span>
+                    </div>
+                    <div class="price-details"></div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="no-results">
+            <h2>😕 No Suitable Crops Found</h2>
+            <p>Try adjusting your soil parameters for better recommendations.</p>
+            <a href="/" class="btn btn-primary">Try Again</a>
+        </div>
+        {% endif %}
+
+        <div class="btn-group">
+            <a href="/" class="btn btn-primary">🔄 New Recommendation</a>
+            <a href="/price-analysis" class="btn btn-secondary">📊 View Price Analysis</a>
+        </div>
+    </div>
+
+    <script>
+        async function loadPrice(cropName, element) {
+            const detailsDiv = element.querySelector('.price-details');
+            const currentText = element.querySelector('div:first-child');
+            const currentPrice = element.dataset.currentPrice;
+            
+            if (detailsDiv.style.display === 'block') {
+                detailsDiv.style.display = 'none';
+                if (currentPrice !== 'N/A') {
+                    currentText.innerHTML = `<span>💰 Market Price: ₹${currentPrice}/quintal</span><span>▼</span>`;
+                } else {
+                    currentText.innerHTML = '<span>💰 Click to view price</span><span>▼</span>';
+                }
+                return;
+            }
+            
+            currentText.innerHTML = '<span>⏳ Loading latest prices...</span><span>▲</span>';
+            detailsDiv.style.display = 'block';
+            detailsDiv.innerHTML = '<div class="price-loading">Fetching market data...</div>';
+            
+            try {
+                const response = await fetch(`/price/${encodeURIComponent(cropName)}`);
+                const data = await response.json();
+                
+                if (data.error) {
+                    detailsDiv.innerHTML = `<div class="price-error">${data.error}</div>`;
+                    if (currentPrice !== 'N/A') {
+                        currentText.innerHTML = `<span>💰 Market Price: ₹${currentPrice}/quintal</span><span>▼</span>`;
+                    } else {
+                        currentText.innerHTML = '<span>💰 Click to view price</span><span>▼</span>';
+                    }
+                    return;
+                }
+                
+                // Determine price trend emoji
+                let trendEmoji = '➡️';
+                if (data.trend_direction === 'increasing') trendEmoji = '📈';
+                if (data.trend_direction === 'decreasing') trendEmoji = '📉';
+                
+                // Profitability badge
+                let profitBadge = '';
+                let profitColor = '';
+                if (data.profitability === 'high') {
+                    profitBadge = '💰💰💰 High Value';
+                    profitColor = '#4caf50';
+                } else if (data.profitability === 'low') {
+                    profitBadge = '💰 Budget Crop';
+                    profitColor = '#ff9800';
+                } else {
+                    profitBadge = '💰💰 Medium Value';
+                    profitColor = '#2196f3';
+                }
+                
+                // Create trend bars HTML
+                let trendBarsHtml = '';
+                if (data.trend && data.trend.length > 0) {
+                    const maxPrice = Math.max(...data.trend);
+                    trendBarsHtml = '<div style="display: flex; gap: 5px; margin-top: 10px; height: 60px; align-items: flex-end;">';
+                    data.trend.forEach((price, index) => {
+                        const height = (price / maxPrice) * 50;
+                        trendBarsHtml += `
+                            <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+                                            width: 100%; height: ${height}px; border-radius: 3px 3px 0 0;"></div>
+                                <span style="font-size: 0.7em; margin-top: 5px; color: white;">${data.trend_months[index] || ''}</span>
+                            </div>
+                        `;
+                    });
+                    trendBarsHtml += '</div>';
+                }
+                
+                detailsDiv.innerHTML = `
+                    <div style="animation: fadeIn 0.5s">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <span><strong>Current Price:</strong> ₹${data.current_price}</span>
+                            <span style="background: ${profitColor}; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8em;">
+                                ${profitBadge}
+                            </span>
+                        </div>
+                        <p><strong>6-Month Average:</strong> ₹${data.avg_price_6months}</p>
+                        <p><strong>Price Range:</strong> ₹${data.min_price_6months} - ₹${data.max_price_6months}</p>
+                        <p><strong>Trend (6 months):</strong> ${trendEmoji} ${data.trend_direction}</p>
+                        
+                        <div style="margin-top: 15px;">
+                            <strong>Last 6 months trend:</strong>
+                            ${trendBarsHtml}
+                        </div>
+                        
+                        <p style="margin-top: 15px; font-size: 0.8em; opacity: 0.8;">
+                            * Prices in ₹ per quintal<br>
+                            <small>Latest data: ${data.latest_month || 'N/A'}</small>
+                        </p>
+                    </div>
+                `;
+                
+                currentText.innerHTML = `<span>💰 Hide price details</span><span>▲</span>`;
+                
+            } catch (error) {
+                console.error('Error:', error);
+                detailsDiv.innerHTML = '<div class="price-error">Failed to load price data</div>';
+                if (currentPrice !== 'N/A') {
+                    currentText.innerHTML = `<span>💰 Market Price: ₹${currentPrice}/quintal</span><span>▼</span>`;
+                } else {
+                    currentText.innerHTML = '<span>💰 Click to view price</span><span>▼</span>';
+                }
+            }
+        }
+    </script>
+</body>
+</html>

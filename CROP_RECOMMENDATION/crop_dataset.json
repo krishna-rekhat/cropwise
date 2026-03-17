@@ -1,0 +1,467 @@
+[
+    {
+        "name": "Rice",
+        "nitrogen_min": 80,
+        "nitrogen_max": 120,
+        "phosphorus_min": 40,
+        "phosphorus_max": 60,
+        "potassium_min": 40,
+        "potassium_max": 60,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 70,
+        "humidity_max": 90,
+        "ph_min": 5.5,
+        "ph_max": 7.0,
+        "rainfall_min": 100,
+        "rainfall_max": 200,
+        "description": "Staple food crop, requires high humidity and moderate temperature"
+    },
+    {
+        "name": "Wheat",
+        "nitrogen_min": 60,
+        "nitrogen_max": 100,
+        "phosphorus_min": 30,
+        "phosphorus_max": 50,
+        "potassium_min": 30,
+        "potassium_max": 50,
+        "temperature_min": 15,
+        "temperature_max": 25,
+        "humidity_min": 40,
+        "humidity_max": 70,
+        "ph_min": 6.0,
+        "ph_max": 7.5,
+        "rainfall_min": 50,
+        "rainfall_max": 100,
+        "description": "Cool season crop, requires moderate rainfall"
+    },
+    {
+        "name": "Maize",
+        "nitrogen_min": 80,
+        "nitrogen_max": 120,
+        "phosphorus_min": 40,
+        "phosphorus_max": 70,
+        "potassium_min": 30,
+        "potassium_max": 60,
+        "temperature_min": 18,
+        "temperature_max": 30,
+        "humidity_min": 50,
+        "humidity_max": 80,
+        "ph_min": 5.5,
+        "ph_max": 7.5,
+        "rainfall_min": 60,
+        "rainfall_max": 120,
+        "description": "Versatile crop, grows well in various conditions"
+    },
+    {
+        "name": "Cotton",
+        "nitrogen_min": 60,
+        "nitrogen_max": 100,
+        "phosphorus_min": 30,
+        "phosphorus_max": 50,
+        "potassium_min": 30,
+        "potassium_max": 50,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 40,
+        "humidity_max": 70,
+        "ph_min": 6.0,
+        "ph_max": 8.0,
+        "rainfall_min": 50,
+        "rainfall_max": 100,
+        "description": "Fiber crop, requires warm climate with moderate rainfall"
+    },
+    {
+        "name": "Sugarcane",
+        "nitrogen_min": 100,
+        "nitrogen_max": 150,
+        "phosphorus_min": 50,
+        "phosphorus_max": 80,
+        "potassium_min": 60,
+        "potassium_max": 100,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 60,
+        "humidity_max": 85,
+        "ph_min": 6.0,
+        "ph_max": 7.5,
+        "rainfall_min": 100,
+        "rainfall_max": 200,
+        "description": "Cash crop, requires high nutrient and water content"
+    },
+    {
+        "name": "Groundnut",
+        "nitrogen_min": 20,
+        "nitrogen_max": 40,
+        "phosphorus_min": 30,
+        "phosphorus_max": 60,
+        "potassium_min": 20,
+        "potassium_max": 40,
+        "temperature_min": 20,
+        "temperature_max": 30,
+        "humidity_min": 50,
+        "humidity_max": 70,
+        "ph_min": 6.0,
+        "ph_max": 7.0,
+        "rainfall_min": 40,
+        "rainfall_max": 80,
+        "description": "Oilseed crop, requires well-drained soil"
+    },
+    {
+        "name": "Jowar",
+        "nitrogen_min": 40,
+        "nitrogen_max": 80,
+        "phosphorus_min": 20,
+        "phosphorus_max": 40,
+        "potassium_min": 20,
+        "potassium_max": 40,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 30,
+        "humidity_max": 60,
+        "ph_min": 6.0,
+        "ph_max": 7.5,
+        "rainfall_min": 30,
+        "rainfall_max": 80,
+        "description": "Drought-tolerant cereal crop"
+    },
+    {
+        "name": "Barley",
+        "nitrogen_min": 40,
+        "nitrogen_max": 80,
+        "phosphorus_min": 20,
+        "phosphorus_max": 40,
+        "potassium_min": 20,
+        "potassium_max": 40,
+        "temperature_min": 12,
+        "temperature_max": 22,
+        "humidity_min": 40,
+        "humidity_max": 65,
+        "ph_min": 6.0,
+        "ph_max": 7.5,
+        "rainfall_min": 30,
+        "rainfall_max": 70,
+        "description": "Cool season cereal, tolerates dry conditions"
+    },
+    {
+        "name": "Turmeric",
+        "nitrogen_min": 60,
+        "nitrogen_max": 100,
+        "phosphorus_min": 30,
+        "phosphorus_max": 50,
+        "potassium_min": 40,
+        "potassium_max": 70,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 70,
+        "humidity_max": 90,
+        "ph_min": 5.5,
+        "ph_max": 7.0,
+        "rainfall_min": 80,
+        "rainfall_max": 150,
+        "description": "Spice crop, requires warm and humid conditions"
+    },
+    {
+        "name": "Ginger",
+        "nitrogen_min": 60,
+        "nitrogen_max": 100,
+        "phosphorus_min": 20,
+        "phosphorus_max": 40,
+        "potassium_min": 40,
+        "potassium_max": 70,
+        "temperature_min": 20,
+        "temperature_max": 32,
+        "humidity_min": 70,
+        "humidity_max": 90,
+        "ph_min": 5.5,
+        "ph_max": 7.0,
+        "rainfall_min": 100,
+        "rainfall_max": 200,
+        "description": "Spice crop, requires well-distributed rainfall"
+    },
+    {
+        "name": "Sunflower",
+        "nitrogen_min": 40,
+        "nitrogen_max": 80,
+        "phosphorus_min": 30,
+        "phosphorus_max": 50,
+        "potassium_min": 20,
+        "potassium_max": 40,
+        "temperature_min": 15,
+        "temperature_max": 30,
+        "humidity_min": 40,
+        "humidity_max": 70,
+        "ph_min": 6.0,
+        "ph_max": 7.5,
+        "rainfall_min": 30,
+        "rainfall_max": 70,
+        "description": "Oilseed crop, requires sunny conditions"
+    },
+    {
+        "name": "Coffee",
+        "nitrogen_min": 80,
+        "nitrogen_max": 120,
+        "phosphorus_min": 30,
+        "phosphorus_max": 50,
+        "potassium_min": 40,
+        "potassium_max": 70,
+        "temperature_min": 15,
+        "temperature_max": 28,
+        "humidity_min": 70,
+        "humidity_max": 90,
+        "ph_min": 5.0,
+        "ph_max": 6.5,
+        "rainfall_min": 100,
+        "rainfall_max": 200,
+        "description": "Plantation crop, requires shade and high humidity"
+    },
+    {
+        "name": "Tea",
+        "nitrogen_min": 80,
+        "nitrogen_max": 120,
+        "phosphorus_min": 20,
+        "phosphorus_max": 40,
+        "potassium_min": 30,
+        "potassium_max": 50,
+        "temperature_min": 15,
+        "temperature_max": 28,
+        "humidity_min": 70,
+        "humidity_max": 90,
+        "ph_min": 4.5,
+        "ph_max": 5.5,
+        "rainfall_min": 150,
+        "rainfall_max": 250,
+        "description": "Plantation crop, requires acidic soil and high rainfall"
+    },
+    {
+        "name": "Coconut",
+        "nitrogen_min": 40,
+        "nitrogen_max": 80,
+        "phosphorus_min": 20,
+        "phosphorus_max": 40,
+        "potassium_min": 40,
+        "potassium_max": 80,
+        "temperature_min": 20,
+        "temperature_max": 35,
+        "humidity_min": 60,
+        "humidity_max": 90,
+        "ph_min": 5.5,
+        "ph_max": 7.5,
+        "rainfall_min": 100,
+        "rainfall_max": 200,
+        "description": "Perennial crop, requires coastal climate"
+    },
+    {
+        "name": "Millets",
+        "nitrogen_min": 20,
+        "nitrogen_max": 50,
+        "phosphorus_min": 10,
+        "phosphorus_max": 30,
+        "potassium_min": 10,
+        "potassium_max": 30,
+        "temperature_min": 18,
+        "temperature_max": 35,
+        "humidity_min": 30,
+        "humidity_max": 60,
+        "ph_min": 5.5,
+        "ph_max": 7.5,
+        "rainfall_min": 20,
+        "rainfall_max": 60,
+        "description": "Drought-resistant, grows in poor soil conditions"
+    },
+    {
+  "Maize": {
+    "current_price": 2341.58,
+    "price_trend": [2341.58, 2356.01, 2382.2, 2328.78, 2273.46, 2237.98],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 2320.0,
+    "min_price_6months": 2237.98,
+    "max_price_6months": 2382.2,
+    "historical_data": {
+      "2025": {"Mar": 2341.58, "Feb": 2356.01, "Jan": 2382.2},
+      "2024": {"Dec": 2328.78, "Nov": 2273.46, "Oct": 2237.98, "Sep": 2393.13, "Aug": 2456.74, "Jul": 2338.06, "Jun": 2174.73, "May": 2160.46, "Apr": 2127.54, "Mar": 2153.6, "Feb": 2149.41, "Jan": 2126.57},
+      "2023": {"Dec": 2092.06, "Nov": 2073.47, "Oct": 1965.06, "Sep": 2024.29, "Aug": 2145.24, "Jul": 1984.76, "Jun": 1871.36, "May": 1890.47, "Apr": 2005.26, "Mar": 2093.35, "Feb": 2104.84, "Jan": 2127.73}
+    }
+  },
+  "Wheat": {
+    "current_price": 2730.88,
+    "price_trend": [2730.88, 2891.92, 2929.33, 2816.44, 2809.21, 2727.4],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 2817.53,
+    "min_price_6months": 2727.4,
+    "max_price_6months": 2929.33,
+    "historical_data": {
+      "2025": {"Mar": 2730.88, "Feb": 2891.92, "Jan": 2929.33},
+      "2024": {"Dec": 2816.44, "Nov": 2809.21, "Oct": 2727.4, "Sep": 2628.79, "Aug": 2581.02, "Jul": 2510.78, "Jun": 2469.96, "May": 2421.74, "Apr": 2385.14, "Mar": 2430.32, "Feb": 2459.65, "Jan": 2541.99}
+    }
+  },
+  "Rice": {
+    "current_price": 3647.06,
+    "price_trend": [3647.06, 3635.0, 3605.33, 3608.76, 3598.93, 3591.53],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 3614.43,
+    "min_price_6months": 3591.53,
+    "max_price_6months": 3647.06,
+    "historical_data": {
+      "2025": {"Mar": 3647.06, "Feb": 3635.0, "Jan": 3605.33},
+      "2024": {"Dec": 3608.76, "Nov": 3598.93, "Oct": 3591.53, "Sep": 3573.16, "Aug": 3536.46, "Jul": 3493.32, "Jun": 3429.79, "May": 3421.72, "Apr": 3393.99, "Mar": 3422.89, "Feb": 3367.13, "Jan": 3314.9}
+    }
+  },
+  "Sugar": {
+    "current_price": 4152.2,
+    "price_trend": [4152.2, 4152.04, 4160.72, 4116.66, 4186.92, 4143.48],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 4152.0,
+    "min_price_6months": 4116.66,
+    "max_price_6months": 4186.92,
+    "historical_data": {
+      "2025": {"Mar": 4152.2, "Feb": 4152.04, "Jan": 4160.72},
+      "2024": {"Dec": 4116.66, "Nov": 4186.92, "Oct": 4143.48, "Sep": 4158.9, "Aug": 4101.68, "Jul": 4462.44, "Jun": 4140.38, "May": 4081.0, "Apr": 4007.14, "Mar": 3985.93, "Feb": 4026.7, "Jan": 4055.6}
+    }
+  },
+  "Cotton": {
+    "current_price": 6942.65,
+    "price_trend": [6942.65, 7035.74, 7167.75, 7161.48, 7231.03, 7122.66],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 7076.88,
+    "min_price_6months": 6942.65,
+    "max_price_6months": 7231.03,
+    "historical_data": {
+      "2025": {"Mar": 6942.65, "Feb": 7035.74, "Jan": 7167.75},
+      "2024": {"Dec": 7161.48, "Nov": 7231.03, "Oct": 7122.66, "Sep": 6890.3, "Aug": 7022.81, "Jul": 7037.37, "Jun": 6850.84, "May": 6902.7, "Apr": 6978.4, "Mar": 7037.86, "Feb": 6562.07, "Jan": 6505.9}
+    }
+  },
+  "Coffee": {
+    "current_price": 29354.55,
+    "price_trend": [29354.55, 30019.84, 25671.79, 24771.67, 23971.43, 24649.43],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 26406.45,
+    "min_price_6months": 23971.43,
+    "max_price_6months": 30019.84,
+    "historical_data": {
+      "2025": {"Mar": 29354.55, "Feb": 30019.84, "Jan": 25671.79},
+      "2024": {"Dec": 24771.67, "Nov": 23971.43, "Oct": 24649.43, "Sep": 24811.76, "Aug": 21945.83, "Jul": 21175.68, "Jun": 20371.64, "May": 19579.49, "Apr": 18503.17, "Mar": 15957.02, "Feb": 15818.03, "Jan": 17968.75}
+    }
+  },
+  "Tea": {
+    "current_price": 27000.0,
+    "price_trend": [27000.0],
+    "months": ["Oct 2022"],
+    "avg_6months": 27000.0,
+    "min_price_6months": 27000.0,
+    "max_price_6months": 27000.0,
+    "historical_data": {
+      "2022": {"Oct": 27000.0},
+      "2018": {"Nov": 15000.0, "Sep": 30250.0, "Aug": 29391.3, "Jul": 29916.67, "Jun": 29282.61, "May": 29708.33, "Mar": 29500.0, "Feb": 29500.0, "Jan": 27555.56}
+    }
+  },
+  "Sugarcane": {
+    "current_price": 325.0,
+    "price_trend": [325.0, 340.0, 322.5, 450.0, 550.0, 425.0],
+    "months": ["Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024", "Sep 2024"],
+    "avg_6months": 402.08,
+    "min_price_6months": 322.5,
+    "max_price_6months": 550.0,
+    "historical_data": {
+      "2025": {"Feb": 325.0, "Jan": 340.0},
+      "2024": {"Dec": 322.5, "Nov": 450.0, "Oct": 550.0, "Sep": 425.0, "Aug": 550.0, "Jul": 415.0, "Jun": 342.86, "May": 300.0, "Apr": 665.92, "Mar": 320.62, "Feb": 310.58, "Jan": 279.43}
+    }
+  },
+  "Sunflower": {
+    "current_price": 4989.96,
+    "price_trend": [4989.96, 5437.82, 5357.33, 5366.16, 5625.27, 5353.02],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 5354.93,
+    "min_price_6months": 4989.96,
+    "max_price_6months": 5625.27,
+    "historical_data": {
+      "2025": {"Mar": 4989.96, "Feb": 5437.82, "Jan": 5357.33},
+      "2024": {"Dec": 5366.16, "Nov": 5625.27, "Oct": 5353.02, "Sep": 5119.05, "Aug": 4321.33, "Jul": 4267.56, "Jun": 5493.17, "May": 4179.66, "Apr": 4121.26, "Mar": 4099.63, "Feb": 4275.08, "Jan": 4404.63}
+    }
+  },
+  "Jowar(Sorghum)": {
+    "current_price": 2802.05,
+    "price_trend": [2802.05, 2894.73, 2766.6, 2723.71, 2642.72, 2565.24],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 2732.51,
+    "min_price_6months": 2565.24,
+    "max_price_6months": 2894.73,
+    "historical_data": {
+      "2025": {"Mar": 2802.05, "Feb": 2894.73, "Jan": 2766.6},
+      "2024": {"Dec": 2723.71, "Nov": 2642.72, "Oct": 2565.24, "Sep": 2646.3, "Aug": 2704.22, "Jul": 2897.68, "Jun": 2967.96, "May": 2836.02, "Apr": 2967.81, "Mar": 2989.8, "Feb": 3246.73, "Jan": 3552.69}
+    }
+  },
+  "Millets": {
+    "current_price": 3197.14,
+    "price_trend": [3197.14, 2857.74, 2705.24, 2603.9, 2717.22, 2663.79],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 2790.84,
+    "min_price_6months": 2603.9,
+    "max_price_6months": 3197.14,
+    "historical_data": {
+      "2025": {"Mar": 3197.14, "Feb": 2857.74, "Jan": 2705.24},
+      "2024": {"Dec": 2603.9, "Nov": 2717.22, "Oct": 2663.79, "Sep": 2547.57, "Aug": 2357.68, "Jul": 2308.28, "Jun": 2451.55, "May": 2529.55, "Apr": 2425.45, "Mar": 2460.49, "Feb": 2608.91, "Jan": 2439.43}
+    }
+  },
+  "Barley (Jau)": {
+    "current_price": 2383.57,
+    "price_trend": [2383.57, 2454.5, 2439.23, 2385.66, 2355.45, 2312.08],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 2388.42,
+    "min_price_6months": 2312.08,
+    "max_price_6months": 2454.5,
+    "historical_data": {
+      "2025": {"Mar": 2383.57, "Feb": 2454.5, "Jan": 2439.23},
+      "2024": {"Dec": 2385.66, "Nov": 2355.45, "Oct": 2312.08, "Sep": 2244.36, "Aug": 2185.23, "Jul": 2135.04, "Jun": 2091.39, "May": 2000.6, "Apr": 1897.38, "Mar": 1977.23, "Feb": 2062.7, "Jan": 2071.57}
+    }
+  },
+  "Ginger(Dry)": {
+    "current_price": 6363.42,
+    "price_trend": [6363.42, 6147.16, 6577.69, 6906.21, 7036.68, 7867.03],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 6816.37,
+    "min_price_6months": 6147.16,
+    "max_price_6months": 7867.03,
+    "historical_data": {
+      "2025": {"Mar": 6363.42, "Feb": 6147.16, "Jan": 6577.69},
+      "2024": {"Dec": 6906.21, "Nov": 7036.68, "Oct": 7867.03, "Sep": 8560.78, "Aug": 10322.92, "Jul": 12501.49, "Jun": 13297.17, "May": 12910.28, "Apr": 11786.26, "Mar": 10634.29, "Feb": 10340.12, "Jan": 10501.03}
+    }
+  },
+  "Turmeric": {
+    "current_price": 11596.07,
+    "price_trend": [11596.07, 12106.76, 13266.44, 13396.57, 13432.69, 13158.93],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 12826.24,
+    "min_price_6months": 11596.07,
+    "max_price_6months": 13432.69,
+    "historical_data": {
+      "2025": {"Mar": 11596.07, "Feb": 12106.76, "Jan": 13266.44},
+      "2024": {"Dec": 13396.57, "Nov": 13432.69, "Oct": 13158.93, "Sep": 13151.61, "Aug": 12915.47, "Jul": 13493.95, "Jun": 14031.33, "May": 13825.92, "Apr": 13142.51, "Mar": 13640.36, "Feb": 11336.27, "Jan": 11196.66}
+    }
+  },
+  "Groundnut": {
+    "current_price": 5533.27,
+    "price_trend": [5533.27, 5375.56, 5457.95, 5441.32, 5422.66, 5505.9],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 5456.11,
+    "min_price_6months": 5375.56,
+    "max_price_6months": 5533.27,
+    "historical_data": {
+      "2025": {"Mar": 5533.27, "Feb": 5375.56, "Jan": 5457.95},
+      "2024": {"Dec": 5441.32, "Nov": 5422.66, "Oct": 5505.9, "Sep": 5695.31, "Aug": 5977.64, "Jul": 5931.91, "Jun": 6017.49, "May": 6139.13, "Apr": 6252.31, "Mar": 6162.43, "Feb": 6248.49, "Jan": 6530.74}
+    }
+  },
+  "Coconut": {
+    "current_price": 5756.94,
+    "price_trend": [5756.94, 6047.14, 5940.59, 5497.94, 5073.83, 4928.77],
+    "months": ["Mar 2025", "Feb 2025", "Jan 2025", "Dec 2024", "Nov 2024", "Oct 2024"],
+    "avg_6months": 5540.87,
+    "min_price_6months": 4928.77,
+    "max_price_6months": 6047.14,
+    "historical_data": {
+      "2025": {"Mar": 5756.94, "Feb": 6047.14, "Jan": 5940.59},
+      "2024": {"Dec": 5497.94, "Nov": 5073.83, "Oct": 4928.77, "Sep": 4078.0, "Aug": 3603.72, "Jul": 3194.69, "Jun": 1938.67, "May": 3761.59, "Apr": 3898.53, "Mar": 3969.96, "Feb": 3915.38, "Jan": 4231.95}
+    }
+  }
+}
+]
